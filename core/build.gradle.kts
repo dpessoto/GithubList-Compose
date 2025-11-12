@@ -31,4 +31,6 @@ android {
 
 dependencies {
     implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.startup.runtime)
+    implementation(libs.koin.core)
 }
