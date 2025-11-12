@@ -1,7 +1,7 @@
 [versions]
-compileSdk = "35"
+compileSdk = "36"
 minSdk = "26"
-targetSdk = "35"
+targetSdk = "36"
 javaVersion = "17"
 jvmTarget = "17"
 kotlinCompilerExtensionVersion = "1.5.1"
@@ -17,6 +17,9 @@ activityCompose = "1.11.0"
 composeBom = "2024.09.00"
 koin = "4.0.0"
 startupRuntime = "1.2.0"
+retrofit = "2.9.0"
+gson = "2.9.0"
+okhttp = "4.9.2"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -38,6 +41,10 @@ androidx-startup-runtime = { group = "androidx.startup", name = "startup-runtime
 koin-core = { group = "io.insert-koin", name = "koin-core", version.ref = "koin" }
 koin-android = { group = "io.insert-koin", name = "koin-android", version.ref = "koin" }
 koin-compose = { group = "io.insert-koin", name = "koin-androidx-compose", version.ref = "koin" }
+
+retrofit = { group = "com.squareup.retrofit2", name = "retrofit", version.ref = "retrofit" }
+retrofit-gson = { group = "com.squareup.retrofit2", name = "converter-gson", version.ref = "gson" }
+okhttp-logging-interceptor = { group = "com.squareup.okhttp3", name = "logging-interceptor", version.ref = "okhttp" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
