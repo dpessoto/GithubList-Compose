@@ -22,3 +22,5 @@ dependencyResolutionManagement {
 rootProject.name = "GithubList-Compose"
 include(":app")
 include(":core")
+include(":feature:repositories:data")
+include(":feature:repositories:domain")
