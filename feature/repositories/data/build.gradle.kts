@@ -43,7 +43,7 @@ dependencies {
     implementation(libs.retrofit.gson)
     implementation(libs.okhttp.logging.interceptor)
     implementation(libs.kotlinx.serialization.json)
-    implementation(libs.kotlin.coroutines)
+    implementation(libs.kotlinx.coroutines)
 
     implementation(project(":core"))
     implementation(project(":feature:repositories:domain"))

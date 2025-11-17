@@ -47,7 +47,7 @@ dependencies {
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.navigation)
     implementation(libs.androidx.compose.material3)
-    implementation(libs.kotlin.coroutines)
+    implementation(libs.kotlinx.coroutines)
     implementation(libs.koin.core)
 
     implementation(project(":core"))

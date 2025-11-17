@@ -66,6 +66,7 @@ dependencies {
     implementation(libs.koin.core)
 
     implementation(project(":core"))
+    implementation(project(":ui"))
     implementation(project(":navigation"))
     implementation(project(":feature:repositories:presentation"))
 
