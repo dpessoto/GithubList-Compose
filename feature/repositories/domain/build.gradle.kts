@@ -35,5 +35,5 @@ android {
 }
 
 dependencies {
-    implementation(libs.kotlin.coroutines)
+    implementation(libs.kotlinx.coroutines)
 }
