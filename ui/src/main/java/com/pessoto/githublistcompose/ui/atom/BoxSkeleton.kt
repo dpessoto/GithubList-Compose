@@ -6,31 +6,23 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.pessoto.githublistcompose.ui.CornerRadius
+import com.pessoto.githublistcompose.ui.CornerShape
 import com.pessoto.githublistcompose.ui.DefaultContentPadding
 import com.pessoto.githublistcompose.ui.Spacing
 import com.pessoto.githublistcompose.ui.extension.shimmerEffect
-import com.pessoto.githublistcompose.ui.theme.GithubListComposeTheme
+import com.pessoto.githublistcompose.ui.theme.GithubListComposeThemePreview
 
 @Composable
 fun BoxSkeleton(
     modifier: Modifier = Modifier,
-    width: Dp,
-    height: Dp,
-    shape: Shape = RoundedCornerShape(CornerRadius.Small),
+    shape: Shape = CornerShape.SmallCornerShape,
 ) {
-    Box(
-        modifier
-            .size(width, height)
-            .shimmerEffect(shape),
-    )
+    Box(modifier.shimmerEffect(shape))
 }
 
 @Preview(
@@ -39,17 +31,11 @@ fun BoxSkeleton(
 )
 @Composable
 fun BoxSkeletonPreview() {
-    GithubListComposeTheme {
+    GithubListComposeThemePreview {
         Column(Modifier.padding(DefaultContentPadding)) {
-            BoxSkeleton(
-                width = 91.dp,
-                height = 30.dp,
-            )
+            BoxSkeleton(Modifier.size(91.dp, 30.dp))
             Spacer(modifier = Modifier.height(Spacing.Small))
-            BoxSkeleton(
-                width = 50.dp,
-                height = 50.dp,
-            )
+            BoxSkeleton(Modifier.size(50.dp, 50.dp))
         }
     }
 }

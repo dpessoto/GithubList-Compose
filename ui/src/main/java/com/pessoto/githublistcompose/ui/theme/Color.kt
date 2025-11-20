@@ -2,6 +2,8 @@ package com.pessoto.githublistcompose.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
+val colorGray400 = Color(0xFF7A9599)
+
 // Colors for light mode
 val LightPrimary = Color(0xFF128C7E)
 val LightOnPrimary = Color(0xFFFFFFFF)

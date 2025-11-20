@@ -11,12 +11,12 @@ internal class OwnerMapperTest {
     @Test
     fun `map should convert OwnerDTO to Owner correctly`() {
         val dto = OwnerDTO(
-            urlAvatar = "https://avatar.url",
-            urlOwner = "https://owner.url"
+            avatar_url = "https://avatar.url",
+            login = "https://owner.url"
         )
         val expected = Owner(
             urlAvatar = "https://avatar.url",
-            urlOwner = "https://owner.url"
+            name = "https://owner.url"
         )
 
         val result = mapper.map(dto)

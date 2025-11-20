@@ -17,51 +17,55 @@ internal class RepositoryMapperTest {
         val dto = RepositoriesDTO(
             items = listOf(
                 RepositoryDTO(
-                    fullName = "User/Repo1",
+                    id = 1L,
+                    full_name = "User/Repo1",
                     name = "Repo1",
                     description = "Test Repo",
                     owner = OwnerDTO(
-                        urlAvatar = "https://avatar.url",
-                        urlOwner = "https://owner.url"
+                        avatar_url = "https://avatar.url",
+                        login = "https://owner.url"
                     ),
-                    stars = 100L,
+                    stargazers_count = 100L,
                     forks = 10L,
-                    urlRepository = "https://repo.url"
+                    html_url = "https://repo.url"
                 ),
                 RepositoryDTO(
-                    fullName = "User/Repo2",
+                    id = 2L,
+                    full_name = "User/Repo2",
                     name = "Repo2",
                     description = "Test Repo2",
                     owner = OwnerDTO(
-                        urlAvatar = "https://avatar2.url",
-                        urlOwner = "https://owner2.url"
+                        avatar_url = "https://avatar2.url",
+                        login = "https://owner2.url"
                     ),
-                    stars = 200L,
+                    stargazers_count = 200L,
                     forks = 20L,
-                    urlRepository = "https://repo2.url"
+                    html_url = "https://repo2.url"
                 )
             )
         )
         val expected = listOf(
             Repository(
+                id = 1L,
                 fullName = "User/Repo1",
                 name = "Repo1",
                 description = "Test Repo",
                 owner = Owner(
                     urlAvatar = "https://avatar.url",
-                    urlOwner = "https://owner.url"
+                    name = "https://owner.url"
                 ),
                 stars = 100L,
                 forks = 10L,
                 urlRepository = "https://repo.url"
             ),
             Repository(
+                id = 2L,
                 fullName = "User/Repo2",
                 name = "Repo2",
                 description = "Test Repo2",
                 owner = Owner(
                     urlAvatar = "https://avatar2.url",
-                    urlOwner = "https://owner2.url"
+                    name = "https://owner2.url"
                 ),
                 stars = 200L,
                 forks = 20L,

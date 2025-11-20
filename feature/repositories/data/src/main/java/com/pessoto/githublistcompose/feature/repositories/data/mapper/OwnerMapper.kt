@@ -8,8 +8,8 @@ internal class OwnerMapper() : Mapper<OwnerDTO, Owner> {
 
     override fun map(source: OwnerDTO): Owner {
         return Owner(
-            urlAvatar = source.urlAvatar,
-            urlOwner = source.urlOwner,
+            urlAvatar = source.avatar_url,
+            name = source.login,
         )
     }
 }

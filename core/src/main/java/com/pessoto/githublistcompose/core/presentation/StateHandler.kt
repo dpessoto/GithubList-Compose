@@ -5,6 +5,8 @@ import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asSharedFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
 class StateHandlerDelegate<ViewState, Event>(
@@ -13,10 +15,10 @@ class StateHandlerDelegate<ViewState, Event>(
     private lateinit var viewModelScope: CoroutineScope
 
     private val _viewState = MutableStateFlow(initialState)
-    override val viewState: StateFlow<ViewState> get() = _viewState
+    override val viewState: StateFlow<ViewState> get() = _viewState.asStateFlow()
 
     private val _event = MutableSharedFlow<Event>(replay = 0)
-    override val event: SharedFlow<Event> get() = _event
+    override val event: SharedFlow<Event> get() = _event.asSharedFlow()
 
     override fun setupStateHandler(scope: CoroutineScope) {
         viewModelScope = scope

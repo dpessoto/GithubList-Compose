@@ -9,15 +9,16 @@ internal class RepositoryMapper(
 ) : Mapper<RepositoriesDTO, List<Repository>> {
 
     override fun map(source: RepositoriesDTO): List<Repository> {
-        return source.items.map { repo ->
+        return source.items.map { repository ->
             Repository(
-                fullName = repo.fullName,
-                name = repo.name,
-                description = repo.description,
-                owner = ownerMapper.map(repo.owner),
-                stars = repo.stars,
-                forks = repo.forks,
-                urlRepository = repo.urlRepository,
+                id = repository.id,
+                fullName = repository.full_name,
+                name = repository.name,
+                description = repository.description,
+                owner = ownerMapper.map(repository.owner),
+                stars = repository.stargazers_count,
+                forks = repository.forks,
+                urlRepository = repository.html_url,
             )
         }
     }

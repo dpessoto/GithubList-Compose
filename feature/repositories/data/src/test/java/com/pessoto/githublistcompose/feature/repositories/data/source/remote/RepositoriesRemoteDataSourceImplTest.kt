@@ -7,7 +7,6 @@ import com.pessoto.githublistcompose.feature.repositories.data.service.Repositor
 import io.mockk.MockKAnnotations
 import io.mockk.coEvery
 import io.mockk.impl.annotations.RelaxedMockK
-import io.mockk.mockk
 import junit.framework.TestCase.assertEquals
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertThrows
@@ -33,16 +32,17 @@ internal class RepositoriesRemoteDataSourceImplTest {
         val expected = RepositoriesDTO(
             listOf(
                 RepositoryDTO(
-                    fullName = "User/Repo1",
+                    id = 1L,
+                    full_name = "User/Repo1",
                     name = "Repo1",
                     description = "Test Repo",
                     owner = OwnerDTO(
-                        urlAvatar = "https://avatar.url",
-                        urlOwner = "https://owner.url",
+                        avatar_url = "https://avatar.url",
+                        login = "https://owner.url",
                     ),
-                    stars = 100L,
+                    stargazers_count = 100L,
                     forks = 10L,
-                    urlRepository = "https://repo.url",
+                    html_url = "https://repo.url",
                 )
             )
         )

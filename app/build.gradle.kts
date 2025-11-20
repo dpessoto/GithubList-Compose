@@ -69,9 +69,4 @@ dependencies {
     implementation(project(":ui"))
     implementation(project(":navigation"))
     implementation(project(":feature:repositories:presentation"))
-
-    testImplementation(libs.junit)
-    androidTestImplementation(libs.androidx.junit)
-    androidTestImplementation(libs.androidx.espresso.core)
-    androidTestImplementation(platform(libs.androidx.compose.bom))
 }
