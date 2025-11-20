@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -13,10 +12,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
-import com.pessoto.githublistcompose.ui.CornerRadius
+import com.pessoto.githublistcompose.ui.CornerShape
 import com.pessoto.githublistcompose.ui.DefaultContentPadding
 import com.pessoto.githublistcompose.ui.Spacing
-import com.pessoto.githublistcompose.ui.theme.GithubListComposeTheme
+import com.pessoto.githublistcompose.ui.theme.GithubListComposeThemePreview
 import com.pessoto.githublistcompose.ui.util.TextContentType
 
 @Composable
@@ -27,7 +26,7 @@ fun GitHubListButton(
 ) {
     Button(
         modifier = modifier,
-        shape = RoundedCornerShape(CornerRadius.Small),
+        shape = CornerShape.SmallCornerShape,
         onClick = onClick,
     ) {
         Text(
@@ -45,7 +44,7 @@ fun GitHubListButton(
 )
 @Composable
 fun GitHubListButtonPreview() {
-    GithubListComposeTheme {
+    GithubListComposeThemePreview {
         Column(Modifier.padding(DefaultContentPadding)) {
             GitHubListButton(
                 text = TextContentType.Text("Ok"),

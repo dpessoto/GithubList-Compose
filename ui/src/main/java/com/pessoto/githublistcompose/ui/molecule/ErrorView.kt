@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -20,12 +19,11 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewScreenSizes
-import androidx.compose.ui.unit.dp
 import com.pessoto.githublistcompose.ui.Padding
 import com.pessoto.githublistcompose.ui.R
 import com.pessoto.githublistcompose.ui.Spacing
 import com.pessoto.githublistcompose.ui.atom.GitHubListButton
-import com.pessoto.githublistcompose.ui.theme.GithubListComposeTheme
+import com.pessoto.githublistcompose.ui.theme.GithubListComposeThemePreview
 import com.pessoto.githublistcompose.ui.util.TextContentType
 
 data class ErrorHandler(
@@ -36,15 +34,15 @@ data class ErrorHandler(
 sealed class ErrorTypes(
     @DrawableRes open val iconRes: Int,
     open val title: TextContentType,
-    open val subtitle: TextContentType,
+    open val description: TextContentType,
     open val buttonText: TextContentType,
 ) {
     data class Simple(
         override val iconRes: Int,
         override val title: TextContentType,
-        override val subtitle: TextContentType,
+        override val description: TextContentType,
         override val buttonText: TextContentType,
-    ) : ErrorTypes(iconRes, title, subtitle, buttonText)
+    ) : ErrorTypes(iconRes, title, description, buttonText)
 }
 
 @Composable
@@ -77,7 +75,7 @@ fun ErrorView(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = Padding.Horizontal),
-            text = errorHandler.error.subtitle.content().orEmpty(),
+            text = errorHandler.error.description.content().orEmpty(),
             style = MaterialTheme.typography.bodySmall,
             textAlign = TextAlign.Center,
         )
@@ -94,13 +92,13 @@ fun ErrorView(
 @PreviewScreenSizes()
 @Composable
 fun ErrorViewPreview() {
-    GithubListComposeTheme {
+    GithubListComposeThemePreview {
         ErrorView(
             errorHandler = ErrorHandler(
                 error = ErrorTypes.Simple(
                     iconRes = R.drawable.ic_warning_generic_error,
                     title = TextContentType.Text("Lorem Ipsum"),
-                    subtitle = TextContentType.Text("Lorem Ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."),
+                    description = TextContentType.Text("Lorem Ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."),
                     buttonText = TextContentType.Text("Ok"),
                 ), onClick = {}
             ))

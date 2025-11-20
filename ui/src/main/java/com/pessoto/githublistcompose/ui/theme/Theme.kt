@@ -1,12 +1,16 @@
 package com.pessoto.githublistcompose.ui.theme
 
+import android.content.Context
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.ui.platform.LocalContext
+import com.pessoto.githublistcompose.ui.di.uiModule
+import org.koin.compose.KoinApplicationPreview
+import org.koin.core.module.Module
+import org.koin.dsl.module
 
 private val DarkColorScheme = darkColorScheme(
     primary = DarkPrimary,
@@ -82,20 +86,28 @@ fun GithubListComposeTheme(
         else -> LightColorScheme
     }
 
-   /* CompositionLocalProvider(
-        LocalGitHubListTypography provides GitHubListTypography(),
-    ) {*/
-        MaterialTheme(
-            colorScheme = colorScheme,
-            typography = Typography,
-            content = content
-        )
-//    }
+    MaterialTheme(
+        colorScheme = colorScheme,
+        typography = Typography,
+        content = content
+    )
 }
 
-/*object GitHubListTheme {
-    val typography: GitHubListTypography
-        @ReadOnlyComposable
-        @Composable
-        get() = LocalGitHubListTypography.current
-}*/
+@Composable
+fun GithubListComposeThemePreview(
+    module: Module = module {},
+    content: @Composable (Context) -> Unit
+) {
+    val context = LocalContext.current
+    KoinApplicationPreview(application = {
+        modules(
+            uiModule,
+            module { single { context } },
+            module,
+        )
+    }) {
+        GithubListComposeTheme {
+            content(context)
+        }
+    }
+}

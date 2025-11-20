@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.MaterialTheme
@@ -23,6 +24,7 @@ import com.pessoto.githublistcompose.ui.atom.BoxSkeleton
 import com.pessoto.githublistcompose.ui.molecule.ErrorHandler
 import com.pessoto.githublistcompose.ui.molecule.ErrorView
 import com.pessoto.githublistcompose.ui.theme.GithubListComposeTheme
+import com.pessoto.githublistcompose.ui.theme.GithubListComposeThemePreview
 import com.pessoto.githublistcompose.ui.util.TextContentType
 
 sealed class LoadingState {
@@ -34,7 +36,7 @@ sealed class LoadingState {
 
 @Composable
 fun GitHubListScaffold(
-    modifier: Modifier,
+    modifier: Modifier = Modifier,
     errorHandler: ErrorHandler? = null,
     loadingState: LoadingState,
     loadingContent: @Composable (PaddingValues) -> Unit,
@@ -61,7 +63,7 @@ fun GitHubListScaffold(
 @Preview
 @Composable
 fun GitHubListScaffoldPreview() {
-    GithubListComposeTheme {
+    GithubListComposeThemePreview {
         GitHubListScaffold(
             modifier = Modifier,
             errorHandler = null,
@@ -89,7 +91,7 @@ fun GitHubListScaffoldPreview() {
 @Preview
 @Composable
 fun GitHubListScaffoldLoadingPreview() {
-    GithubListComposeTheme {
+    GithubListComposeThemePreview {
         GitHubListScaffold(
             modifier = Modifier,
             errorHandler = null,
@@ -100,25 +102,13 @@ fun GitHubListScaffoldLoadingPreview() {
                         .padding(padding)
                         .padding(DefaultContentPadding)
                 ) {
-                    BoxSkeleton(
-                        width = 91.dp,
-                        height = 30.dp,
-                    )
+                    BoxSkeleton(Modifier.size(91.dp, 30.dp))
                     Spacer(modifier = Modifier.height(Spacing.Small))
-                    BoxSkeleton(
-                        width = 50.dp,
-                        height = 50.dp,
-                    )
+                    BoxSkeleton(Modifier.size(50.dp, 50.dp))
                     Spacer(modifier = Modifier.height(Spacing.Small))
-                    BoxSkeleton(
-                        width = 91.dp,
-                        height = 30.dp,
-                    )
+                    BoxSkeleton(Modifier.size(91.dp, 30.dp))
                     Spacer(modifier = Modifier.height(Spacing.Small))
-                    BoxSkeleton(
-                        width = 50.dp,
-                        height = 50.dp,
-                    )
+                    BoxSkeleton(Modifier.size(50.dp, 50.dp))
                 }
             },
             content = { _ -> },
@@ -129,14 +119,14 @@ fun GitHubListScaffoldLoadingPreview() {
 @Preview
 @Composable
 fun GitHubListScaffoldErrorPreview() {
-    GithubListComposeTheme {
+    GithubListComposeThemePreview {
         GitHubListScaffold(
             modifier = Modifier,
             errorHandler = ErrorHandler(
                 error = com.pessoto.githublistcompose.ui.molecule.ErrorTypes.Simple(
                     iconRes = android.R.drawable.ic_dialog_alert,
                     title = TextContentType.Text("Error Title"),
-                    subtitle = TextContentType.Text("This is an error message to inform the user about what went wrong."),
+                    description = TextContentType.Text("This is an error message to inform the user about what went wrong."),
                     buttonText = TextContentType.Text("Retry"),
                 ),
                 onClick = {}

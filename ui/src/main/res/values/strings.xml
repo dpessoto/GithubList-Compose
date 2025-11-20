@@ -1,3 +1,11 @@
 <resources>
     <string name="app_name">GithubList-Compose</string>
+    <string name="generic_title_error">Ops !!!</string>
+    <string name="generic_message_error">Sorry, something went wrong.</string>
+    <string name="generic_button_error">Try again</string>
+    <string name="network_error_message">Please check your internet connection and try again.</string>
+    <string name="suffix_thousand">%1$sK</string>
+    <string name="suffix_million">%1$sM</string>
+    <string name="suffix_billion">%1$sB</string>
+    <string name="suffix_trillion">%1$sT</string>
 </resources>

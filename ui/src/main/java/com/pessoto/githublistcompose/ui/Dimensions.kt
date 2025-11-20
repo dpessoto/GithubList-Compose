@@ -1,6 +1,7 @@
 package com.pessoto.githublistcompose.ui
 
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.unit.dp
 
 val DefaultContentPadding = PaddingValues(
@@ -16,10 +17,16 @@ object Padding {
 }
 
 object Spacing {
+    val Mini = 4.dp
     val Small = 8.dp
+    val InBetween = 12.dp
     val Medium = 16.dp
 }
 
-object CornerRadius {
-    val Small = 8.dp
+object CornerShape {
+    val SmallCornerShape = RoundedCornerShape(8.dp)
+}
+
+object Elevation {
+    val Tiny = 2.dp
 }

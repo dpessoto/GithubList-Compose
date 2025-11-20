@@ -4,8 +4,7 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 @Serializable
-
 data class OwnerDTO (
-    @SerialName("avatar_url") val urlAvatar: String,
-    @SerialName("html_url") val urlOwner: String,
+    @SerialName("avatar_url") val avatar_url: String,
+    @SerialName("login") val login: String,
 )

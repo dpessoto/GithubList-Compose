@@ -40,27 +40,29 @@ internal class RepositoriesRepositoryImplTest {
         val response = RepositoriesDTO(
             listOf(
                 RepositoryDTO(
-                    fullName = "User/Repo1",
+                    id = 1L,
+                    full_name = "User/Repo1",
                     name = "Repo1",
                     description = "Test Repo",
                     owner = OwnerDTO(
-                        urlAvatar = "https://avatar.url",
-                        urlOwner = "https://owner.url",
+                        avatar_url = "https://avatar.url",
+                        login = "https://owner.url",
                     ),
-                    stars = 100L,
+                    stargazers_count = 100L,
                     forks = 10L,
-                    urlRepository = "https://repo.url",
+                    html_url = "https://repo.url",
                 )
             )
         )
         val expected = listOf(
             Repository(
+                id = 1L,
                 fullName = "User/Repo1",
                 name = "Repo1",
                 description = "Test Repo",
                 owner = Owner(
                     urlAvatar = "https://avatar.url",
-                    urlOwner = "https://owner.url"
+                    name = "https://owner.url"
                 ),
                 stars = 100L,
                 forks = 10L,
