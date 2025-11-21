@@ -62,7 +62,7 @@ fun GitHubListScaffold(
 
 @Preview
 @Composable
-fun GitHubListScaffoldPreview() {
+private fun GitHubListScaffoldPreview() {
     GithubListComposeThemePreview {
         GitHubListScaffold(
             modifier = Modifier,
@@ -90,7 +90,7 @@ fun GitHubListScaffoldPreview() {
 
 @Preview
 @Composable
-fun GitHubListScaffoldLoadingPreview() {
+private fun GitHubListScaffoldLoadingPreview() {
     GithubListComposeThemePreview {
         GitHubListScaffold(
             modifier = Modifier,
@@ -118,7 +118,7 @@ fun GitHubListScaffoldLoadingPreview() {
 
 @Preview
 @Composable
-fun GitHubListScaffoldErrorPreview() {
+private fun GitHubListScaffoldErrorPreview() {
     GithubListComposeThemePreview {
         GitHubListScaffold(
             modifier = Modifier,

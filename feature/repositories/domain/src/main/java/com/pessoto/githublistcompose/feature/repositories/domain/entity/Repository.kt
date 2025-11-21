@@ -4,7 +4,7 @@ data class Repository (
     val id: Long,
     val fullName: String,
     val name: String,
-    val description: String,
+    val description: String?,
     val owner: Owner,
     val stars: Long,
     val forks: Long,

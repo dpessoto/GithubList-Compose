@@ -91,7 +91,7 @@ fun ErrorView(
 @Preview()
 @PreviewScreenSizes()
 @Composable
-fun ErrorViewPreview() {
+private fun ErrorViewPreview() {
     GithubListComposeThemePreview {
         ErrorView(
             errorHandler = ErrorHandler(

@@ -31,7 +31,7 @@ fun Modifier.shimmerEffect(shape: Shape = CornerShape.SmallCornerShape): Modifie
             targetValue = 2 * size.width.toFloat(),
             animationSpec =
                 infiniteRepeatable(
-                    animation = tween(durationMillis = 2000, easing = FastOutSlowInEasing),
+                    animation = tween(durationMillis = 1200, easing = FastOutSlowInEasing),
                 ),
             label = "",
         )
@@ -43,7 +43,7 @@ fun Modifier.shimmerEffect(shape: Shape = CornerShape.SmallCornerShape): Modifie
                         listOf(
                             colorGray400.copy(alpha = 0.5f),
                             colorGray400,
-                            colorGray400.copy(alpha = 0.5f),
+                            colorGray400.copy(alpha = 0.3f),
                         ),
                     start = Offset(startOffsetX, 0f),
                     end = Offset(startOffsetX + size.width.toFloat(), size.height.toFloat()),

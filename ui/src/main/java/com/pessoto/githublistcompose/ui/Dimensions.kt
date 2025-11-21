@@ -12,6 +12,7 @@ val DefaultContentPadding = PaddingValues(
 )
 
 object Padding {
+    val InBetween = 12.dp
     val Horizontal = 16.dp
     val Vertical = 16.dp
 }
@@ -19,7 +20,6 @@ object Padding {
 object Spacing {
     val Mini = 4.dp
     val Small = 8.dp
-    val InBetween = 12.dp
     val Medium = 16.dp
 }
 

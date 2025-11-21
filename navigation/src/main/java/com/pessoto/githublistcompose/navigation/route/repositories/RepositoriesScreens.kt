@@ -6,5 +6,5 @@ import kotlinx.serialization.Serializable
 sealed class RepositoriesScreens {
 
     @Serializable
-    object Repositories : RepositoriesScreens()
+    object ListRepositories : RepositoriesScreens()
 }

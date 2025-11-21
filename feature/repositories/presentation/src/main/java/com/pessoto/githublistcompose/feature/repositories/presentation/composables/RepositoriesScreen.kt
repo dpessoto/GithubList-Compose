@@ -35,7 +35,6 @@ import com.pessoto.githublistcompose.core.presentation.collectAsEffect
 import com.pessoto.githublistcompose.feature.repositories.presentation.viewmodel.RepositoriesEvent.NavigateToGitHub
 import com.pessoto.githublistcompose.feature.repositories.presentation.viewmodel.RepositoriesViewEvent.OnInit
 import com.pessoto.githublistcompose.feature.repositories.presentation.viewmodel.RepositoriesViewModel
-import com.pessoto.githublistcompose.navigation.feature.RepositoriesScreen
 import com.pessoto.githublistcompose.ui.DefaultContentPadding
 import com.pessoto.githublistcompose.ui.Padding
 import com.pessoto.githublistcompose.ui.Spacing
@@ -52,21 +51,13 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
-import org.koin.androidx.compose.koinViewModel
+import org.koin.compose.getKoin
 import org.koin.core.parameter.parametersOf
 
-internal class RepositoriesScreenImpl : RepositoriesScreen {
-
-    @Composable
-    override fun Content() {
-        RepositoriesScreen()
-    }
-}
-
 @Composable
-private fun RepositoriesScreen(
-    language: String = "kotlin",
-    viewModel: RepositoriesViewModel = koinViewModel(parameters = { parametersOf(language) })
+internal fun RepositoriesScreen(
+    language: String,
+    viewModel: RepositoriesViewModel = getKoin().get(parameters = { parametersOf(language) })
 ) {
     val context = LocalContext.current
     val viewState = viewModel.viewState.collectAsStateWithLifecycle(viewModel.currentState()).value
