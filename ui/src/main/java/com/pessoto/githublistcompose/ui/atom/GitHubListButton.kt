@@ -43,7 +43,7 @@ fun GitHubListButton(
     showBackground = true,
 )
 @Composable
-fun GitHubListButtonPreview() {
+private fun GitHubListButtonPreview() {
     GithubListComposeThemePreview {
         Column(Modifier.padding(DefaultContentPadding)) {
             GitHubListButton(

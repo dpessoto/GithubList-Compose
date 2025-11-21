@@ -30,7 +30,7 @@ fun BoxSkeleton(
     showBackground = true,
 )
 @Composable
-fun BoxSkeletonPreview() {
+private fun BoxSkeletonPreview() {
     GithubListComposeThemePreview {
         Column(Modifier.padding(DefaultContentPadding)) {
             BoxSkeleton(Modifier.size(91.dp, 30.dp))

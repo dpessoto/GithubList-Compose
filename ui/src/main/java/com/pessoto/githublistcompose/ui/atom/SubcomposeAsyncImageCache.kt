@@ -40,7 +40,7 @@ fun SubcomposeAsyncImageCache(
     showBackground = true,
 )
 @Composable
-fun AsyncImageCachePreview() {
+private fun AsyncImageCachePreview() {
     GithubListComposeThemePreview {
         Column(Modifier.padding(DefaultContentPadding)) {
             SubcomposeAsyncImageCache(
