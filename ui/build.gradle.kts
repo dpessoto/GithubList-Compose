@@ -43,6 +43,7 @@ android {
 
 dependencies {
     api(libs.androidx.compose.material3)
+    api(libs.androidx.compose.material3.adaptive)
     api(libs.kotlinx.collections)
     api(libs.coil.compose)
     implementation(libs.androidx.startup.runtime)
