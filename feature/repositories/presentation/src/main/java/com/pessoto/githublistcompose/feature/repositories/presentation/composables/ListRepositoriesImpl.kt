@@ -1,6 +1,5 @@
 package com.pessoto.githublistcompose.feature.repositories.presentation.composables
 
-import android.content.res.Configuration
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -13,22 +12,23 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentSize
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material3.ScrollableTabRow
+import androidx.compose.material3.adaptive.currentWindowAdaptiveInfo
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewScreenSizes
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.window.core.layout.WindowSizeClass
+import androidx.window.core.layout.WindowWidthSizeClass
 import com.pessoto.githublistcompose.feature.repositories.presentation.viewmodel.LanguagesViewEvent
 import com.pessoto.githublistcompose.feature.repositories.presentation.viewmodel.LanguagesViewModel
 import com.pessoto.githublistcompose.navigation.feature.ListRepositoriesScreen
@@ -123,9 +123,10 @@ private fun ListRepositoriesContent(
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun ListRepositoriesSkeleton(modifier: Modifier = Modifier) {
-    val configuration = LocalConfiguration.current
-    val isLandscape = configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
+private fun ListRepositoriesSkeleton(
+    modifier: Modifier = Modifier,
+    windowSizeClass: WindowSizeClass = currentWindowAdaptiveInfo().windowSizeClass,
+) {
     Column(modifier = modifier.fillMaxSize()) {
         Row {
             repeat(5) {
@@ -134,37 +135,24 @@ private fun ListRepositoriesSkeleton(modifier: Modifier = Modifier) {
             }
         }
 
-        if (isLandscape) {
-            LazyVerticalGrid(
-                columns = GridCells.Fixed(2),
-                modifier = modifier
-                    .fillMaxSize()
-                    .padding(DefaultContentPadding),
-                verticalArrangement = Arrangement.spacedBy(Spacing.Small),
-                horizontalArrangement = Arrangement.spacedBy(Spacing.Small)
-            ) {
-                items(10) {
-                    BoxSkeleton(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(88.dp)
-                    )
-                }
-            }
-        } else {
-            LazyColumn(
-                modifier = modifier
-                    .fillMaxSize()
-                    .padding(DefaultContentPadding),
-                verticalArrangement = Arrangement.spacedBy(Spacing.Small)
-            ) {
-                items(10) {
-                    BoxSkeleton(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(88.dp)
-                    )
-                }
+        val gridCells = when (windowSizeClass.windowWidthSizeClass) {
+            WindowWidthSizeClass.COMPACT -> 1
+            else -> 2
+        }
+        LazyVerticalGrid(
+            columns = GridCells.Fixed(gridCells),
+            modifier = modifier
+                .fillMaxSize()
+                .padding(DefaultContentPadding),
+            verticalArrangement = Arrangement.spacedBy(Spacing.Small),
+            horizontalArrangement = Arrangement.spacedBy(Spacing.Small)
+        ) {
+            items(10) {
+                BoxSkeleton(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(88.dp)
+                )
             }
         }
     }
