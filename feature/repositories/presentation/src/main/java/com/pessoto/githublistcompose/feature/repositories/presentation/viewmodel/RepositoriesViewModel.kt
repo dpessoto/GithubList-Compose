@@ -2,6 +2,9 @@ package com.pessoto.githublistcompose.feature.repositories.presentation.viewmode
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import androidx.paging.PagingData
+import androidx.paging.cachedIn
+import androidx.paging.map
 import com.pessoto.githublistcompose.core.presentation.StateHandler
 import com.pessoto.githublistcompose.core.presentation.StateHandlerDelegate
 import com.pessoto.githublistcompose.feature.repositories.domain.repository.RepositoriesRepository
@@ -13,6 +16,9 @@ import com.pessoto.githublistcompose.ui.util.TextContentType
 import com.pessoto.githublistcompose.ui.util.getHandleError
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.launch
@@ -25,7 +31,9 @@ sealed class RepositoriesViewEvent {
 data class RepositoriesViewState(
     val loadingState: LoadingState = LoadingState.Loaded,
     val errorHandler: ErrorHandler? = null,
-    val repositories: List<RepositoryItemArguments> = emptyList(),
+    val lazyRepositories: StateFlow<PagingData<RepositoryItemArguments>> = MutableStateFlow(
+        PagingData.empty()
+    ),
 )
 
 sealed class RepositoriesEvent {
@@ -50,7 +58,6 @@ internal class RepositoriesViewModel(
             is RepositoriesViewEvent.OnInit -> {
                 fetchRepositories()
             }
-
             is RepositoriesViewEvent.OnLongClick -> {
                 sendEvent(RepositoriesEvent.NavigateToGitHub(event.repositoryUrl))
             }
@@ -59,7 +66,7 @@ internal class RepositoriesViewModel(
 
     private fun fetchRepositories() {
         viewModelScope.launch(dispatcher) {
-            repository.fetchRepositories(language, 1)
+            repository.fetchRepositories(language)
                 .onStart {
                     changeState(
                         currentState().copy(
@@ -69,7 +76,9 @@ internal class RepositoriesViewModel(
                     )
                 }.catch {
                     handleError(it)
-                }.collect { repositories ->
+                }
+                .cachedIn(viewModelScope)
+                .collect { repositories ->
                     val arguments = repositories.map {
                         RepositoryItemArguments(
                             id = it.id,
@@ -88,7 +97,7 @@ internal class RepositoriesViewModel(
                         RepositoriesViewState(
                             errorHandler = null,
                             loadingState = LoadingState.Loaded,
-                            repositories = arguments
+                            lazyRepositories = MutableStateFlow(arguments).asStateFlow()
                         )
                     )
                 }

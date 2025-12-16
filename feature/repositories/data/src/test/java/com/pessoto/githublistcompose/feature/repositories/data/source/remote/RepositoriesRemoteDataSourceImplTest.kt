@@ -8,7 +8,7 @@ import io.mockk.MockKAnnotations
 import io.mockk.coEvery
 import io.mockk.impl.annotations.RelaxedMockK
 import junit.framework.TestCase.assertEquals
-import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertThrows
 import org.junit.Before
 import org.junit.Test
@@ -26,7 +26,7 @@ internal class RepositoriesRemoteDataSourceImplTest {
     }
 
     @Test
-    fun `Given language and page When fetchRepositories Then returns expected DTO`() = runBlocking {
+    fun `Given language and page When fetchRepositories Then returns expected DTO`() = runTest {
         val language = "kotlin"
         val page = 1
         val expected = RepositoriesDTO(
@@ -55,13 +55,13 @@ internal class RepositoriesRemoteDataSourceImplTest {
 
     @Test
     fun `Given language and page When fetchRepositories throws exception Then error is propagated`() {
-        runBlocking {
+        runTest {
             val language = "kotlin"
             val page = 1
             coEvery { service.fetchRepositories(language, page) } throws RuntimeException("Network error")
 
             assertThrows(RuntimeException::class.java) {
-                runBlocking {
+                runTest {
                     dataSource.fetchRepositories(language, page)
                 }
             }

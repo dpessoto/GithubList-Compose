@@ -44,6 +44,8 @@ android {
 dependencies {
     implementation(libs.androidx.startup.runtime)
     implementation(libs.androidx.compose.navigation)
+    implementation(libs.androidx.compose.paging)
+    implementation(libs.androidx.runtime.paging)
     implementation(libs.koin.core)
     implementation(libs.koin.compose)
 
