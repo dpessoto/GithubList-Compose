@@ -27,7 +27,9 @@ class StateHandlerDelegate<ViewState, Event>(
     override fun currentState(): ViewState = _viewState.value
 
     override fun changeState(state: ViewState) {
-        _viewState.value = state
+        viewModelScope.launch {
+            _viewState.value = state
+        }
     }
 
     override fun sendEvent(event: Event) {

@@ -4,6 +4,8 @@ import com.pessoto.githublistcompose.feature.repositories.domain.entity.Owner
 import com.pessoto.githublistcompose.feature.repositories.domain.entity.Repository
 
 object Constants {
+    val languages = listOf("Kotlin", "Java", "Swift")
+
     val repositories = listOf(
         Repository(
             id = 1L,

@@ -94,8 +94,4 @@ class LanguagesViewModelTest {
             assertTrue { errorState.languages.isEmpty() }
         }
     }
-
-    private object Constants {
-        val languages = listOf("Kotlin", "Java", "Swift")
-    }
 }

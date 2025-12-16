@@ -36,4 +36,5 @@ android {
 
 dependencies {
     implementation(libs.kotlinx.coroutines)
+    implementation(libs.androidx.runtime.paging)
 }

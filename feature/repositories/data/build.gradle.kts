@@ -38,6 +38,7 @@ android {
 dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.startup.runtime)
+    implementation(libs.androidx.runtime.paging)
     implementation(libs.koin.core)
     implementation(libs.retrofit)
     implementation(libs.retrofit.gson)
@@ -50,4 +51,5 @@ dependencies {
 
     testImplementation(libs.mockk)
     testImplementation(libs.junit)
+    testImplementation(libs.kotlinx.coroutines.test)
 }

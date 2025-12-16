@@ -19,6 +19,6 @@ internal val repositoriesDataModule = module {
     factory { OwnerMapper() }
     factory { RepositoryMapper(get()) }
 
-    single<RepositoriesRepository> { RepositoriesRepositoryImpl(get(), get()) }
+    factory<RepositoriesRepository> { RepositoriesRepositoryImpl(get(), get()) }
     single<LanguagesRepository> { LanguagesRepositoryImpl() }
 }

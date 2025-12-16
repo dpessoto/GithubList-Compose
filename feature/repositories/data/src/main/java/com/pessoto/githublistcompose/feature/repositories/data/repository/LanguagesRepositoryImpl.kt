@@ -8,6 +8,6 @@ internal class LanguagesRepositoryImpl : LanguagesRepository {
 
     override fun fetchLanguages(): Flow<List<String>> {
 
-        return flowOf(listOf("kotlin", "java", "swift", "c", "c++"))
+        return flowOf(listOf("kotlin", "java", "swift"))
     }
 }

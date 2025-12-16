@@ -6,7 +6,7 @@ import com.pessoto.githublistcompose.feature.repositories.data.model.RepositoryD
 import io.mockk.coEvery
 import io.mockk.mockk
 import junit.framework.TestCase.assertEquals
-import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertThrows
 import org.junit.Test
 
@@ -15,7 +15,7 @@ internal class RepositoriesServiceTest {
     private val service = mockk<RepositoriesService>()
 
     @Test
-    fun `Given language and page When fetchRepositories Then returns expected DTO`() = runBlocking {
+    fun `Given language and page When fetchRepositories Then returns expected DTO`() = runTest {
         val language = "kotlin"
         val page = 1
         val expected = RepositoriesDTO(
@@ -57,7 +57,7 @@ internal class RepositoriesServiceTest {
 
     @Test
     fun `Given language and page When fetchRepositories throws exception Then error is propagated`() {
-        runBlocking {
+        runTest {
             val language = "kotlin"
             val page = 1
             coEvery {
@@ -65,7 +65,7 @@ internal class RepositoriesServiceTest {
             } throws RuntimeException("Network error")
 
             assertThrows(RuntimeException::class.java) {
-                runBlocking {
+                runTest {
                     service.fetchRepositories(language, page)
                 }
             }
